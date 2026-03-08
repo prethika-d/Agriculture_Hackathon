@@ -1,26 +1,83 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* ── BASE ── */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-dm-sans), 'DM Sans', sans-serif;
+  background: #fdf6ec;
+  color: #1a2e1c;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── NOISE TEXTURE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* ── HERO CURVE ── */
+.hero-curve::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0; right: 0;
+  height: 60px;
+  background: #fdf6ec;
+  clip-path: ellipse(60% 100% at 50% 100%);
+}
+
+/* ── SIDEBAR GLOW ── */
+.sidebar-glow::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(46,125,50,0.3) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+/* ── METER BAR ── */
+.meter-bar-fill {
+  height: 100%;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #fbbf24, #388e3c);
+  transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ── FORM CONTROLS ── */
+.form-control {
+  width: 100%;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  padding: 0.6rem 0.9rem;
+  color: white;
+  font-family: var(--font-dm-sans), 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.form-control:focus {
+  border-color: #388e3c;
+  background: rgba(255,255,255,0.1);
+}
+.form-control option { color: #000; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .scorecard-grid { grid-template-columns: 1fr !important; }
+  .doc-grid { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 600px) {
+  .tab-sub-label { display: none !important; }
+  .signal-cards-grid { grid-template-columns: 1fr 1fr !important; }
+  .doc-slot-grid { grid-template-columns: 1fr !important; }
+  .loan-rec-wrap { flex-direction: column !important; }
 }
